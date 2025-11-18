@@ -83,6 +83,7 @@
             this.queryButton.TabIndex = 4;
             this.queryButton.Text = "Выполнить";
             this.queryButton.UseVisualStyleBackColor = true;
+            this.queryButton.Click += new System.EventHandler(this.queryButton_Click);
             // 
             // Form1
             // 

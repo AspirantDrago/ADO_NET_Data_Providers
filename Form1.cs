@@ -21,6 +21,8 @@ namespace ADO_NET_Data_Providers
         private void Form1_Load(object sender, EventArgs e)
         {
             updateListDbProviders();
+            DataTable t = DbProviderFactories.GetFactoryClasses();
+            dataGridView.DataSource = t;
         }
 
         private void updateListDbProviders()
@@ -49,17 +51,37 @@ namespace ADO_NET_Data_Providers
                 conn.Open();
                 queryButton.Enabled = true;
                 textBoxQuery.Enabled = true;
-            } catch { 
+            } catch (Exception ex) { 
                 queryButton.Enabled = false;
                 textBoxQuery.Enabled = false;
                 textBoxQuery.Clear();
                 dataGridView.DataSource = null;
+                MessageBox.Show("Error connecting to database", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void Form1_FormClosed(object sender, FormClosedEventArgs e)
         {
             conn?.Close();
+        }
+
+        private void queryButton_Click(object sender, EventArgs e)
+        {
+            dataGridView.DataSource = null;
+            try
+            {
+                DbCommand cmd = conn.CreateCommand();
+                cmd.CommandText = textBoxQuery.Text;
+                DbDataAdapter da = dpf.CreateDataAdapter();
+                da.SelectCommand = cmd;
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dataGridView.DataSource = dt;
+            }
+            catch
+            {
+                MessageBox.Show("Error executing query", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
