@@ -16,6 +16,30 @@ namespace ADO_NET_Data_Providers
         public Form1()
         {
             InitializeComponent();
+            EncryptConnSettings("connectionStrings");
+
+        }
+        private static void EncryptConnSettings(string section)
+        {
+            Configuration objConfig = ConfigurationManager.OpenExeConfiguration(
+                GetAppPath() + "ADO_NET_Data_Providers.exe"
+            );
+            var conSringSection = (ConnectionStringsSection)objConfig.GetSection(section);
+            if (!conSringSection.SectionInformation.IsProtected)
+            {
+                conSringSection.SectionInformation.ProtectSection("RsaProtectedConfigurationProvider");
+                conSringSection.SectionInformation.ForceSave = true;
+                objConfig.Save(ConfigurationSaveMode.Modified);
+            }
+        }
+
+        private static string GetAppPath()
+        {
+            var modules = System.Reflection.Assembly.GetExecutingAssembly().GetModules();
+            string location = System.IO.Path.GetDirectoryName(modules[0].FullyQualifiedName);
+            if ((location != "") && (location[location.Length - 1] != '\\'))
+                location += '\\';
+            return location;
         }
 
         private void Form1_Load(object sender, EventArgs e)

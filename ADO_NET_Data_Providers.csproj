@@ -152,6 +152,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="films_db.sqlite" />
     <None Include="packages.config" />
     <None Include="Properties\DataSources\Npgsql.INpgsqlNameTranslator.datasource" />
     <None Include="Properties\DataSources\Npgsql.NoticeEventHandler.datasource" />
